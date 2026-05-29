@@ -1,58 +1,50 @@
-const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-
-interface OpenRouterResponse {
-  choices: { message: { content: string } }[];
-  usage?: { prompt_tokens: number; completion_tokens: number; total_tokens: number };
-}
-
 export interface CallModelResult {
   content: string;
   latencyMs: number;
   tokenUsage?: { prompt: number; completion: number; total: number };
 }
 
+interface OpenRouterResponse {
+  choices: { message: { content: string } }[];
+  usage?: { prompt_tokens: number; completion_tokens: number; total_tokens: number };
+  error?: string;
+  status?: number;
+}
+
 export async function callOpenRouterModel(
   modelId: string,
   prompt: string,
-  apiKey: string
+  userApiKey: string
 ): Promise<CallModelResult> {
   const start = Date.now();
 
-  const response = await fetch(OPENROUTER_API_URL, {
+  const response = await fetch('/api/openrouter', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-      'HTTP-Referer': typeof window !== 'undefined' ? window.location.origin : '',
-      'X-Title': 'Study Note Organizer',
-    },
-    credentials: 'omit',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model: modelId,
       messages: [{ role: 'user', content: prompt }],
-      stream: false,
+      userApiKey: userApiKey || undefined,
     }),
   });
 
   const latencyMs = Date.now() - start;
+  const data: OpenRouterResponse = await response.json();
 
   if (!response.ok) {
-    const errorBody = await response.text().catch(() => '');
     if (response.status === 401) {
       throw new Error('API Key가 올바르지 않습니다. 설정에서 확인하세요.');
     }
     if (response.status === 429) {
       throw new Error('요청이 너무 많습니다. 잠시 후 다시 시도하세요.');
     }
-    if (response.status === 404 || errorBody.includes('deactivated')) {
+    if (response.status === 404 || (data.error && data.error.includes('deactivated'))) {
       throw new Error('선택한 모델을 사용할 수 없습니다. 다른 모델을 선택하세요.');
     }
-    throw new Error(`요청 실패 (${response.status}): ${errorBody.slice(0, 100)}`);
+    throw new Error(data.error ?? `요청 실패 (${response.status})`);
   }
 
-  const data: OpenRouterResponse = await response.json();
   const content = data.choices?.[0]?.message?.content ?? '';
-
   if (!content) {
     throw new Error('모델에서 응답을 받지 못했습니다.');
   }

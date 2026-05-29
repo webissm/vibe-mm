@@ -77,7 +77,7 @@ export default function SettingsPanel({ onToast }: Props) {
               </button>
             </div>
             <p className="text-xs text-gray-400 dark:text-gray-500">
-              openrouter.ai에서 발급한 API 키를 입력하세요. 로컬에만 저장됩니다.
+              개인 키 입력 시 우선 사용됩니다. 비워두면 서버에 설정된 키를 사용합니다.
             </p>
           </div>
 

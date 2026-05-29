@@ -118,11 +118,6 @@ function AppContent() {
   }, [settings, dispatch]);
 
   const handleSubmit = useCallback(async () => {
-    if (!settings.apiKey) {
-      addToast('설정에서 API Key를 입력하세요', 'error');
-      dispatch({ type: 'TOGGLE_SETTINGS' });
-      return;
-    }
     if (!state.inputText.trim()) {
       addToast('내용을 입력해주세요', 'warning');
       return;
@@ -166,7 +161,6 @@ function AppContent() {
   }, [settings, state.inputText, state.inputDate, dispatch, addToast, runBase1, runBase2, runMerge]);
 
   const handleRetryBase1 = useCallback(async () => {
-    if (!settings.apiKey) { addToast('API Key를 설정해주세요', 'error'); return; }
     setIsProcessing(true);
     const r1 = await runBase1(state.inputText, state.inputDate);
     if (r1.status === 'success' && state.baseResult2.status === 'success') {
@@ -176,7 +170,6 @@ function AppContent() {
   }, [settings, state, runBase1, runMerge, addToast]);
 
   const handleRetryBase2 = useCallback(async () => {
-    if (!settings.apiKey) { addToast('API Key를 설정해주세요', 'error'); return; }
     setIsProcessing(true);
     const r2 = await runBase2(state.inputText, state.inputDate);
     if (state.baseResult1.status === 'success' && r2.status === 'success') {
@@ -186,7 +179,6 @@ function AppContent() {
   }, [settings, state, runBase2, runMerge, addToast]);
 
   const handleRetryFinal = useCallback(async () => {
-    if (!settings.apiKey) { addToast('API Key를 설정해주세요', 'error'); return; }
     setIsProcessing(true);
     await runMerge(state.baseResult1, state.baseResult2);
     setIsProcessing(false);

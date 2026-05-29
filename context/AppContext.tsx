@@ -125,9 +125,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, DEFAULT_SETTINGS, createInitialState);
 
   useEffect(() => {
-    // 환경변수 키는 클라이언트 마운트 후에만 읽어 SSR 불일치를 방지
-    const envApiKey = process.env.NEXT_PUBLIC_OPENROUTER_API_KEY ?? '';
-
     try {
       const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
       const rawHistory = localStorage.getItem(STORAGE_KEYS.HISTORY);
@@ -135,18 +132,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       if (rawSettings) {
         const parsed = JSON.parse(rawSettings);
-        if (!parsed.apiKey) parsed.apiKey = envApiKey;
         const settings: AppSettings = { ...DEFAULT_SETTINGS, ...parsed };
         dispatch({ type: 'UPDATE_SETTINGS', payload: settings });
         if (settings.theme === 'dark') {
           document.documentElement.classList.add('dark');
         } else {
           document.documentElement.classList.remove('dark');
-        }
-      } else {
-        // localStorage 기록 없음 → 환경변수 키만 적용
-        if (envApiKey) {
-          dispatch({ type: 'UPDATE_SETTINGS', payload: { ...DEFAULT_SETTINGS, apiKey: envApiKey } });
         }
       }
 
