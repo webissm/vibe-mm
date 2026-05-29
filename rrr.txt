@@ -1,0 +1,97 @@
+ git 에 올려서 vercel 에 배포 했는데   오류남 확인해줘
+  404: NOT_FOUND
+  Code: NOT_FOUND
+  ID: icn1::96qwp-1780043484812-03192cce7ed8
+
+  Read our documentation to learn more about this error.
+
+Vercel 배포 오류를 확인합니다. 몇 가지를 동시에 점검합니다.
+
+  Read 2 files, ran 5 shell commands
+
+코드는 모두 커밋·푸시됨. 원인은 두 가지 중 하나입니다.
+
+  Searched for 1 pattern, ran 2 shell commands
+
+로컬 빌드는 완전히 정상입니다. Vercel 404의 원인은 환경변수 미설정입니다.
+
+.gitignore에 .env*가 포함되어 .env.local이 git에 올라가지 않았기 때문에, Vercel 서버에는
+OPENROUTER_API_KEY가 없는 상태입니다.
+
+---
+Vercel 환경변수 설정 방법
+
+1. Vercel 대시보드에서 설정
+
+vercel.com → 프로젝트(vibe-mm) → Settings → Environment Variables
+
+추가할 항목:
+
+┌────────────────────┬─────────────────────────┬──────────────────────────────────┐
+│        Key         │          Valuement            │
+├────────────────────┼─────────────────────────┼──────────────────────────────────┤
+│ OPENROUTER_API_KEY │ sk-or-v1-ca4c5ew, Development │
+└────────────────────┴─────────────────────────┴──────────────────────────────────┘
+
+2. 저장 후 재배포
+
+Deployments 탭 → 최신 배포 우클릭 → Redeploy
+
+---
+Vercel CLI로 한 번에 설정하는 방법 (
+
+터미널에서 직접 설정할 수도 있습니다:
+
+! npx vercel env add OPENROUTER_API_K
+
+---
+빌드 로그 확인 방법
+
+환경변수 외에 다른 오류가 있을 경우:
+Vercel 대시보드 → Deployments → 해당
+
+빌드 로그에서 Error 부분을 캡처해서  .
+
+
+
+
+
+
+
+
+
+-----------
+
+Vercel 배포 오류를 확인합니다. 몇 가지를 동시에 점검합니다.
+
+  Read 2 files, ran 5 shell commands
+
+코드는 모두 커밋·푸시됨. 원인은 두 가지 중 하나입니다.
+
+  Searched for 1 pattern, ran 2 shell commands
+
+로컬 빌드는 완전히 정상입니다. Vercel 404의 원인은 환경변수 미설정입니다.
+
+.gitignore에 .env*가 포함되어 .env.local이 git에 올라가지 않았기 때문에, Vercel 서버에는 OPENROUTER_API_KEY가 없는 상태입니다.
+
+---
+Vercel 환경변수 설정 방법
+
+1. Vercel 대시보드에서 설정
+
+vercel.com → 프로젝트(vibe-mm) → Settings → Environment Variables
+
+추가할 항목:
+
+┌────────────────────┬─────────────────────────┬──────────────────────────────────┐
+│        Key         │          Valuement            │
+├────────────────────┼─────────────────────────┼──────────────────────────────────┤
+│ OPENROUTER_API_KEY │ sk-or-v1-ca4c5ew, Development │
+└────────────────────┴─────────────────────────┴──────────────────────────────────┘
+
+2. 저장 후 재배포
+
+Deployments 탭 → 최신 배포 우클릭 → Redeploy
+
+---
+Vercel CLI로 한 번에 설정하는 방법 (
